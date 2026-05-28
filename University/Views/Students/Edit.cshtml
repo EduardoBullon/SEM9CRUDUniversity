@@ -1,0 +1,328 @@
+﻿@model University.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 3rem;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .page-header h1 {
+        font-weight: 800;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        font-weight: 500;
+    }
+
+    .form-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+    }
+
+    .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-header-accent {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem;
+        color: white;
+        border-bottom: 4px solid #f59e0b;
+    }
+
+    .card-header-accent h5 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-label {
+        color: #2d3748;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-label i {
+        color: #667eea;
+        margin-right: 5px;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        background-color: #f8fafc;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-control-lg {
+        padding: 1rem 1.25rem;
+        font-size: 1.05rem;
+        height: auto;
+    }
+
+    .field-group {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .field-group:last-of-type {
+        border-bottom: none;
+        margin-bottom: 2rem;
+    }
+
+    .field-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        margin-right: 10px;
+        font-size: 0.9rem;
+    }
+
+    .text-helper {
+        font-size: 0.85rem;
+        color: #718096;
+        margin-top: 0.5rem;
+        font-weight: 500;
+    }
+
+    .validation-error {
+        color: #dc2626;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .alert-custom {
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 2rem;
+        animation: slideInDown 0.3s ease;
+    }
+
+    @@keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.9rem 2.5rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: white;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        color: white;
+    }
+
+    .btn-cancel {
+        border: 2px solid #667eea;
+        color: #667eea;
+        border-radius: 10px;
+        padding: 0.9rem 2.5rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background-color: white;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background-color: #667eea;
+        color: white;
+        transform: translateY(-3px);
+        text-decoration: none;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 2px solid #e2e8f0;
+    }
+
+    .status-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-top: 1rem;
+    }
+</style>
+
+<!-- Header Section -->
+<div class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1>✏️ Edit Student</h1>
+                <p>Update student profile and enrollment details</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Form Section -->
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="form-card">
+                <!-- Card Header -->
+                <div class="card-header-accent">
+                    <h5><i class="bi bi-person-fill"></i> Update Student Information</h5>
+                </div>
+
+                <!-- Form Content -->
+                <div class="card-body p-5">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <!-- Validation Summary -->
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger alert-dismissible fade show alert-custom" })
+
+                        <!-- Hidden Fields -->
+                        @Html.HiddenFor(model => model.StudentID)
+                        @Html.HiddenFor(model => model.Estado)
+
+                        <!-- Last Name -->
+                        <div class="field-group">
+                            <label class="form-label">
+                                <span class="field-icon">👤</span>
+                                @Html.LabelFor(model => model.LastName)
+                            </label>
+                            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Enter last name" } })
+                            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "validation-error" })
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="field-group">
+                            <label class="form-label">
+                                <span class="field-icon">👤</span>
+                                @Html.LabelFor(model => model.FirstName)
+                            </label>
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Enter first name" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "validation-error" })
+                        </div>
+
+                        <!-- Student ID Number -->
+                        <div class="field-group">
+                            <label class="form-label">
+                                <span class="field-icon">🔢</span>
+                                @Html.LabelFor(model => model.Numero, "Student ID Number")
+                            </label>
+                            @Html.EditorFor(model => model.Numero, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "e.g., 2025001" } })
+                            @Html.ValidationMessageFor(model => model.Numero, "", new { @class = "validation-error" })
+                            <p class="text-helper">Unique student identification number</p>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="field-group">
+                            <label class="form-label">
+                                <span class="field-icon">✉️</span>
+                                @Html.LabelFor(model => model.Email)
+                            </label>
+                            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "student@example.com", type = "email" } })
+                            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "validation-error" })
+                        </div>
+
+                        <!-- Enrollment Date -->
+                        <div class="field-group">
+                            <label class="form-label">
+                                <span class="field-icon">📅</span>
+                                @Html.LabelFor(model => model.EnrollmentDate)
+                            </label>
+                            @Html.EditorFor(model => model.EnrollmentDate, new { htmlAttributes = new { @class = "form-control form-control-lg", type = "datetime-local" } })
+                            @Html.ValidationMessageFor(model => model.EnrollmentDate, "", new { @class = "validation-error" })
+                        </div>
+
+                        <!-- Status Badge -->
+                        <div>
+                            <span class="status-badge">✓ Active Student</span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-save">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                            @Html.ActionLink("Cancel", "Index", new { }, new { @class = "btn btn-cancel" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
